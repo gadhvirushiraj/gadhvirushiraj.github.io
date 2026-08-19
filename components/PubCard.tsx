@@ -1,8 +1,6 @@
 import Image from 'next/image';
 import type { Publication } from '@/lib/publications';
 
-const PREVIEW_LEN = 220;
-
 function AuthorToken({ name }: { name: string }) {
   const hasstar = name.endsWith('*');
   const clean = hasstar ? name.slice(0, -1) : name;
