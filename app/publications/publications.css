@@ -32,6 +32,12 @@
   flex-shrink: 0;
 }
 
+/* Expanded: authors unclamp, so the top zone grows instead of clipping */
+.pub-card--expanded .pub-card__top {
+  height: auto;
+  min-height: calc(183px + 0.9rem);
+}
+
 /* Portrait thumbnail */
 .pub-card__img {
   flex-shrink: 0;
@@ -84,6 +90,16 @@
   color: var(--sidebar-link-color);
   margin: 0.3rem 0 0;
   line-height: 1.4;
+}
+
+/* Collapsed card: clamp the author list and end it with an ellipsis */
+.pub-card__authors--clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pub-card__meta {

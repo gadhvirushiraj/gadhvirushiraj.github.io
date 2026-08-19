@@ -1,5 +1,17 @@
 const EXPERIENCE = [
   {
+    role: 'Research Fellow',
+    org: 'Plaksha University (in collab. with AIResQ)',
+    date: 'Jul 2026 – Present',
+    current: true,
+  },
+  {
+    role: 'Algoverse Fellow',
+    org: 'Algoverse',
+    date: 'Jan – May 2026',
+    current: false,
+  },
+  {
     role: 'Research Collaborator',
     org: 'HCI Engineering Group, MIT',
     date: 'Aug 2025 – Mar 2026',

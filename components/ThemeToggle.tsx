@@ -14,7 +14,7 @@ export function ThemeToggle() {
 
   return (
     <button id="theme-toggle" aria-label="Toggle theme" onClick={toggle}>
-      <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 32 32">
         <defs>
           <clipPath id="tt-cut">
             <path className="tt-clip" />

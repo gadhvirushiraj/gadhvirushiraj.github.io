@@ -11,10 +11,10 @@ function AuthorToken({ name }: { name: string }) {
   return <>{inner}{hasstar && <sup>*</sup>}</>;
 }
 
-function AuthorsList({ authors }: { authors: string }) {
+function AuthorsList({ authors, clamp }: { authors: string; clamp?: boolean }) {
   const parts = authors.split(', ');
   return (
-    <p className="pub-card__authors">
+    <p className={`pub-card__authors${clamp ? ' pub-card__authors--clamp' : ''}`}>
       {parts.map((name, i) => (
         <span key={i}><AuthorToken name={name} />{i < parts.length - 1 ? ', ' : ''}</span>
       ))}
@@ -45,9 +45,16 @@ export function PubCard({ pub, expanded, onToggle }: { pub: Publication; expande
           <h3 className="pub-card__title">{pub.title}</h3>
 
           <div className="pub-card__meta">
-            <span className="pub-card__status">
-              {pub.status.replace(/^Accepted,\s*/i, '')}
-            </span>
+            {pub.status
+              .replace(/^Accepted,\s*/i, '')
+              .split(',')
+              .map((s) => s.trim())
+              .filter(Boolean)
+              .map((venue) => (
+                <span key={venue} className="pub-card__status">
+                  {venue}
+                </span>
+              ))}
             {pub.arxiv && (
               <a href={pub.arxiv} target="_blank" rel="noopener noreferrer" className="pub-card__btn">
                 <i className="ai ai-arxiv" /> arXiv
@@ -70,7 +77,7 @@ export function PubCard({ pub, expanded, onToggle }: { pub: Publication; expande
             )}
           </div>
 
-          <AuthorsList authors={pub.authors} />
+          <AuthorsList authors={pub.authors} clamp={!expanded} />
         </div>
       </div>
 

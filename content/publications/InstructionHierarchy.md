@@ -8,8 +8,9 @@ abstract: We investigate how instruction-tuned language models handle conflictin
   13% to 53%, demonstrating that internal conflict-resolution mechanisms exist even
   when models behaviorally prefer user instructions.
 openreview: https://openreview.net/forum?id=OG1jOy6WXU
+preview_image: /images/paper-previews/OG1jOy6WXU.webp
 authors: Enrique Balp-Straffon*, Chih-Hao Hsu*, Rushiraj Gadhvi, Sunishchal Dev, Callum Stuart McDougall, Anusha Mujumdar
 date: 2026-06-01 00:00:00+00:00
-status: Mech Interp Workshop @ ICML 2026
+status: Mech Interp Workshop @ ICML 2026, Sci-FM @ COLM 2026
 title: 'How Language Models Choose Sides: Internal Representations of Instruction Hierarchy'
 ---
