@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { LocalTime } from './LocalTime';
 
 export function AuthorProfile() {
   return (
@@ -15,7 +16,7 @@ export function AuthorProfile() {
 
       <div>
         <h3 className="author-profile__name">Rushiraj Gadhvi</h3>
-        <p className="author-profile__bio">CSAI Student @Plaksha University</p>
+        <p className="author-profile__bio">Research Engineer @MBZUAI</p>
       </div>
 
       <ul className="author-profile__links">
@@ -44,6 +45,8 @@ export function AuthorProfile() {
           </a>
         </li>
       </ul>
+
+      <LocalTime />
     </div>
   );
 }

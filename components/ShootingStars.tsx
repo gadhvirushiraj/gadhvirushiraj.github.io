@@ -40,19 +40,15 @@ export function ShootingStars() {
 
     function spawnStar() {
       if (!canvas) return;
-      // Each star picks a horizontal direction: -1 travels left, 1 travels right
-      const dir = Math.random() < 0.5 ? -1 : 1;
+      // Stars always travel left → right
       const fromTop = Math.random() > 0.25;
       // Keep spawns inside the middle 80% — 10% clear on each horizontal edge
       const margin = canvas.width * 0.1;
       const usable = canvas.width - margin * 2;
-      // Enter from the side the star is heading away from, so it crosses the view
-      const edgeSpread = Math.random() * usable * 0.75;
+      // Enter from the left side, so it crosses the view
       const x = fromTop
-        ? (dir === 1 ? margin + edgeSpread : canvas.width - margin - edgeSpread)
-        : (dir === 1
-            ? margin + Math.random() * usable * 0.2
-            : canvas.width - margin - Math.random() * usable * 0.2);
+        ? margin + Math.random() * usable * 0.75
+        : margin + Math.random() * usable * 0.2;
       const y = fromTop ? -2 : Math.random() * canvas.height * 0.25;
       const angle = (28 + Math.random() * 22) * (Math.PI / 180);
       // Vary speed by ±20% and size by ±10% so no two stars look identical
@@ -61,7 +57,7 @@ export function ShootingStars() {
 
       stars.push({
         x, y,
-        vx: Math.cos(angle) * speed * dir,
+        vx: Math.cos(angle) * speed,
         vy: Math.sin(angle) * speed,
         size,
         opacity: 0.9 + Math.random() * 0.1,
@@ -70,9 +66,17 @@ export function ShootingStars() {
       });
     }
 
+    // Same colour as the default buttons (--font-col), re-read each frame so it follows the theme toggle
+    function starRgb() {
+      const hex = getComputedStyle(document.documentElement).getPropertyValue('--font-col').trim().replace('#', '');
+      const n = parseInt(hex.length === 3 ? hex.replace(/./g, c => c + c) : hex, 16);
+      return `${(n >> 16) & 255},${(n >> 8) & 255},${n & 255}`;
+    }
+
     function draw(ts: number) {
       if (!canvas || !ctx) return;
       ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const rgb = starRgb();
 
       if (ts - lastSpawn > nextInterval && stars.length < 3) {
         spawnStar();
@@ -93,7 +97,7 @@ export function ShootingStars() {
         for (let j = 1; j < s.trail.length; j++) {
           const t = j / s.trail.length;
           ctx.beginPath();
-          ctx.strokeStyle = `rgba(212,130,31,${t * s.opacity * 0.85})`;
+          ctx.strokeStyle = `rgba(${rgb},${t * s.opacity * 0.85})`;
           ctx.lineWidth = t * 1.8 * s.size;
           ctx.moveTo(s.trail[j - 1].x, s.trail[j - 1].y);
           ctx.lineTo(s.trail[j].x, s.trail[j].y);
@@ -103,8 +107,8 @@ export function ShootingStars() {
         // head glow
         const r = 3 * s.size;
         const g = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, r);
-        g.addColorStop(0, `rgba(255,200,100,${s.opacity})`);
-        g.addColorStop(1, `rgba(212,130,31,0)`);
+        g.addColorStop(0, `rgba(${rgb},${s.opacity})`);
+        g.addColorStop(1, `rgba(${rgb},0)`);
         ctx.beginPath();
         ctx.arc(s.x, s.y, r, 0, Math.PI * 2);
         ctx.fillStyle = g;

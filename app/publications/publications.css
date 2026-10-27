@@ -22,21 +22,21 @@
   display: flex;
   gap: 0.6rem;
   padding: 0.45rem;
-  height: calc(183px + 0.9rem);
+  height: calc(168px + 0.9rem);
   flex-shrink: 0;
 }
 
 /* Expanded: authors unclamp, so the top zone grows instead of clipping */
 .pub-card--expanded .pub-card__top {
   height: auto;
-  min-height: calc(183px + 0.9rem);
+  min-height: calc(168px + 0.9rem);
 }
 
 /* Portrait thumbnail */
 .pub-card__img {
   flex-shrink: 0;
-  width: 129px;
-  height: 183px;
+  width: 118px;
+  height: 168px;
   border-radius: calc(var(--radius) - 0.25rem);
   overflow: hidden;
 }
@@ -45,8 +45,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 129px;
-  height: 183px;
+  width: 118px;
+  height: 168px;
   font-size: 0.65rem;
   color: #999;
   text-align: center;
@@ -82,18 +82,32 @@
 .pub-card__authors {
   font-size: var(--pub-authors);
   color: var(--sidebar-link-color);
-  margin: 0.3rem 0 0;
-  line-height: 1.4;
+  opacity: 0.75;
+  margin: 0.35rem 0 0;
+  line-height: 1.45;
 }
 
-/* Collapsed card: clamp the author list and end it with an ellipsis */
+/* Collapsed card: the box fills the space left in the fixed-height top zone;
+   the list shows as many whole lines as fit, then an ellipsis
+   (--author-lines is measured in PubCard.tsx) */
+.pub-card__authors-box {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .pub-card__authors--clamp {
   display: -webkit-box;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  -webkit-line-clamp: var(--author-lines, 2);
+  line-clamp: var(--author-lines, 2);
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+/* Expanded: full list wraps, and reads at full strength */
+.pub-card__authors:not(.pub-card__authors--clamp) {
+  opacity: 0.9;
+  white-space: normal;
 }
 
 .pub-card__meta {
@@ -152,13 +166,44 @@
 
 .pub-abstract__toggle:hover { opacity: 0.8; }
 
-/* Expanded abstract section below top zone */
+/* Abstract section below top zone: always rendered, height animates 0fr → 1fr */
 .pub-abstract {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pub-card--expanded .pub-abstract { grid-template-rows: 1fr; }
+
+.pub-abstract__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* closing: text fades out first, then the section collapses */
+.pub-abstract__text {
+  margin: 0;
   font-size: var(--pub-abstract);
   color: var(--sidebar-link-color);
   line-height: 1.5;
   padding: 0.75rem 0.9rem;
   border-top: 1px solid rgba(128, 128, 128, 0.2);
+  opacity: 0;
+  transform: translateY(-0.4rem);
+  transition: opacity 0.2s ease, transform 0.25s ease;
+}
+
+/* opening: fade the text in once the section has started to open */
+.pub-card--expanded .pub-abstract__text {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.35s ease 0.12s, transform 0.4s cubic-bezier(0.4, 0, 0.2, 1) 0.12s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pub-abstract,
+  .pub-abstract__text,
+  .pub-card--expanded .pub-abstract__text { transition: none; }
 }
 
 @media (max-width: 768px) {
@@ -167,7 +212,9 @@
 
 @media (max-width: 480px) {
   .pub-card__top { height: auto; }
+  /* top zone has no fixed height here, so there's no leftover space to fill */
+  .pub-card__authors-box { flex: none; }
+  .pub-card__authors--clamp { -webkit-line-clamp: 2; line-clamp: 2; }
   .pub-card__img { width: 90px; height: 128px; flex-shrink: 0; }
   .pub-card__img-placeholder { width: 90px; height: 128px; }
-  .pub-card__authors { white-space: normal; }
 }

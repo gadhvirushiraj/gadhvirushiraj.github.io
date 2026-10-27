@@ -34,6 +34,7 @@ export default function RootLayout({
       </head>
       <body>
         <ShootingStars />
+        <div className="page-frame" aria-hidden="true" />
         <ThemeToggle />
         <ViewTransitions />
         <div className="page-wrapper">

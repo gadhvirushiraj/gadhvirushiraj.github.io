@@ -9,10 +9,11 @@ export function PubList({ pubs }: { pubs: Publication[] }) {
 
   return (
     <div className="pub-list">
-      {pubs.map(pub => (
+      {pubs.map((pub, i) => (
         <PubCard
           key={pub.slug}
           pub={pub}
+          eager={i === 0}
           expanded={expandedSlug === pub.slug}
           onToggle={() => setExpandedSlug(prev => prev === pub.slug ? null : pub.slug)}
         />

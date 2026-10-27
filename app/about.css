@@ -3,109 +3,124 @@
    ============================================================ */
 
 
-/* -- Roller shutter (fixed, full-height, right wall) -------- */
+/* -- Floating panel (Experience / Achievements) ----------- */
+/* Class names kept from the old roller shutter. Width stays 25vw: app/AboutPage.tsx
+   reads the panel's position to fit #main into the space beside it. */
 
 .roller-shutter {
   position: fixed;
-  top: 0;
-  right: 0;
+  top: var(--sheet-gap);
+  right: var(--sheet-gap);
+  bottom: var(--sheet-gap);
   width: 25vw;
-  height: 0;
   background: var(--card);
+  color: var(--font-col);
+  border-radius: var(--radius);
+  box-shadow: var(--sheet-shadow);
   z-index: 500;
   overflow: hidden;
-  /* closing: wait for inner content to hide first */
-  transition: height 0.55s cubic-bezier(0.4, 0, 0.2, 1) 0.3s;
+  /* closed: faded, nudged right, slightly smaller */
+  opacity: 0;
+  transform: translateX(1.5rem) scale(0.98);
+  transform-origin: right center;
+  visibility: hidden;
+  pointer-events: none;
+  /* closing: quick ease-in, then hide */
+  transition:
+    opacity 0.2s ease-in,
+    transform 0.25s ease-in,
+    visibility 0s linear 0.25s;
 }
 
 .roller-shutter--open {
-  height: 100vh;
-  /* opening: drop immediately */
-  transition: height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  pointer-events: auto;
+  /* opening: springy ease-out */
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 0s;
 }
 
 .roller-shutter__inner {
-  padding: 1.5rem 1.75rem 2rem;
-  color: #282a36;
-  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
   height: 100%;
-  box-sizing: border-box;
-  /* hidden while shutter is closed or closing */
-  clip-path: inset(0 0 100% 0);
-  transition: clip-path 0.3s ease;
 }
 
-.roller-shutter--open .roller-shutter__inner {
-  clip-path: inset(0);
-  /* reveal downward after shutter is mostly down */
-  transition: clip-path 0.4s ease 0.5s;
-}
-
+/* Header stays put; only the body scrolls */
 .roller-shutter__header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  margin-bottom: 1rem;
+  padding: 1.35rem 1.25rem 0.85rem 1.75rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--font-col) 12%, transparent);
+  flex-shrink: 0;
 }
 
 .roller-shutter__title {
   font-family: var(--heading);
   font-weight: 400;
   font-size: 1.4rem;
+  line-height: 1.1;
   margin: 0;
-  color: #282a36;
+  color: var(--font-col);
 }
 
 .roller-shutter__body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem 1.75rem 2.5rem;
   font-size: 0.85rem;
   line-height: 1.7;
-  color: #282a36;
+  color: var(--font-col);
+  /* soft fade where the list runs under the top and bottom edges */
+  mask-image: linear-gradient(to bottom, transparent 0, #000 0.75rem, #000 calc(100% - 2.5rem), transparent);
+  /* thin, quiet scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--font-col) 25%, transparent) transparent;
+}
+
+/* List entries cascade in when the panel opens (--i is the item index) */
+@keyframes sheet-item-in {
+  from { opacity: 0; transform: translateY(0.4rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.roller-shutter--open .exp-timeline__item,
+.roller-shutter--open .ach-item {
+  animation: sheet-item-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(0.12s + var(--i, 0) * 35ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .roller-shutter,
+  .roller-shutter--open { transform: none; }
+  .roller-shutter--open .exp-timeline__item,
+  .roller-shutter--open .ach-item { animation: none; }
 }
 
 
 /* -- Orange segment dividers -------------------------------- */
 
-.seg-right {
+/* Vertical line in the gap between the bio and the image grid; drawn on the
+   grid column so it spans exactly the grid's height */
+.about-img-section {
   position: relative;
 }
-.seg-right::after {
+.about-img-section::before {
   content: '';
   position: absolute;
-  right: calc(-1.5rem / 2);
+  left: calc(-1.5rem / 2);
   top: 0;
   bottom: 0;
   width: 2px;
   background: linear-gradient(to bottom, transparent, var(--accent) 10%, var(--accent) 90%, transparent);
-  transform: translateX(50%);
-}
-
-.seg-bottom {
-  position: relative;
-}
-.seg-bottom::after {
-  content: '';
-  position: absolute;
-  bottom: calc(-0.75rem / 2);
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(to right, transparent, var(--accent) 10%, var(--accent) 90%, transparent);
-  transform: translateY(50%);
-}
-
-.seg-top {
-  position: relative;
-}
-.seg-top::before {
-  content: '';
-  position: absolute;
-  top: calc(-1.5rem / 2);
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(to right, transparent, var(--accent) 10%, var(--accent) 90%, transparent);
-  transform: translateY(-50%);
+  transform: translateX(-50%);
 }
 
 
@@ -179,7 +194,7 @@
 .ach-item {
   display: block;
   padding: 0.65rem 0;
-  border-bottom: 2px solid rgba(40, 42, 54, 0.25);
+  border-bottom: 2px solid color-mix(in srgb, var(--font-col) 25%, transparent);
   position: relative;
 }
 
@@ -219,7 +234,7 @@
   font-family: var(--normal-text);
   font-size: 0.92rem;
   font-weight: 700;
-  color: #282a36;
+  color: var(--font-col);
   opacity: 0.55;
   line-height: 1.3;
 }
@@ -241,7 +256,7 @@
   top: 0.5rem;
   bottom: 0.5rem;
   width: 2px;
-  background: linear-gradient(to bottom, transparent, #282a36 8%, #282a36 92%, transparent);
+  background: linear-gradient(to bottom, transparent, var(--font-col) 8%, var(--font-col) 92%, transparent);
   opacity: 0.3;
 }
 
@@ -257,7 +272,7 @@
   width: 0.9rem;
   height: 0.9rem;
   border-radius: 50%;
-  background: #282a36;
+  background: var(--font-col);
   flex-shrink: 0;
   margin-top: 0.2rem;
   transition: background 0.2s;
@@ -265,7 +280,18 @@
 
 .exp-timeline__item--current .exp-timeline__dot {
   background: var(--accent);
-  box-shadow: 0 0 0 3px rgba(212, 130, 31, 0.25);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+  animation: exp-dot-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes exp-dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+  50%      { box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 12%, transparent),
+                         0 0 12px color-mix(in srgb, var(--accent) 45%, transparent); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exp-timeline__item--current .exp-timeline__dot { animation: none; }
 }
 
 .exp-timeline__body {
@@ -278,7 +304,7 @@
   font-family: var(--heading);
   font-size: 1.05rem;
   font-weight: 500;
-  color: #282a36;
+  color: var(--font-col);
   line-height: 1.2;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -286,7 +312,7 @@
 
 .exp-timeline__org {
   font-size: 0.92rem;
-  color: #282a36;
+  color: var(--font-col);
   opacity: 0.65;
   line-height: 1.3;
 }
@@ -446,7 +472,7 @@
   }
 
   /* Hide right-side accent divider */
-  .seg-right::after { display: none; }
+  .about-img-section::before { display: none; }
 
   /* Bio column: full width */
   .seg-right { min-width: 0 !important; width: 100%; }
@@ -455,12 +481,6 @@
   .seg-right         { order: 1; }
   .about-nav-section { order: 2; width: 100%; }
   .about-img-section { order: 5; width: 100%; justify-content: center; }
-
-  /* Tighten stroke above nav buttons */
-  .seg-top::before { top: -0.5rem; }
-
-  /* Equal spacing above and below the seg-bottom stroke */
-  .seg-bottom + div { margin-top: 0.5rem; }
 
   /* Hide vertical history strip */
   .comp-history-strip { display: none; }

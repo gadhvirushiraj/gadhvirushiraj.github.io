@@ -3,7 +3,14 @@
 import { useEffect, useLayoutEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 
-let sidebarSnapshot: DOMRect | null = null;
+// Sidebar position at the moment a link is clicked, plus the height of the profile
+// inside it (on long pages the sidebar is page-tall but the sticky profile is capped
+// at the viewport, and that visible height is what the local time sits at the bottom of)
+let sidebarSnapshot: { rect: DOMRect; profileHeight: number } | null = null;
+
+const profileHeight = (sidebar: HTMLElement) =>
+  (sidebar.querySelector('.author-profile') as HTMLElement | null)?.getBoundingClientRect().height
+  ?? sidebar.getBoundingClientRect().height;
 
 export function ViewTransitions() {
   const router = useRouter();
@@ -30,15 +37,6 @@ export function ViewTransitions() {
       if (!href || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('#')) return;
       if (anchor.getAttribute('target') === '_blank') return;
 
-      const sidebar = document.querySelector('.sidebar') as HTMLElement;
-      if (sidebar) {
-        sidebarSnapshot = sidebar.getBoundingClientRect();
-        sidebar.style.opacity = '0';
-      }
-
-      const line = document.getElementById('sidebar-line');
-      if (line) line.style.opacity = '0';
-
       // If a panel is open, snap #main back to its resting position instantly
       // before navigating so the new page doesn't inherit the shifted transform.
       if (document.body.classList.contains('panel-open')) {
@@ -51,6 +49,11 @@ export function ViewTransitions() {
         }
       }
 
+      // Remember where the sidebar is; it stays visible while the next page loads,
+      // and the layout effect below slides it from here to its new position.
+      const sidebar = document.querySelector('.sidebar') as HTMLElement;
+      if (sidebar) sidebarSnapshot = { rect: sidebar.getBoundingClientRect(), profileHeight: profileHeight(sidebar) };
+
       e.preventDefault();
       router.push(href);
     };
@@ -61,7 +64,7 @@ export function ViewTransitions() {
 
   useLayoutEffect(() => {
     if (!sidebarSnapshot) return;
-    const first = sidebarSnapshot;
+    const { rect: first, profileHeight: firstH } = sidebarSnapshot;
     sidebarSnapshot = null;
 
     const sidebar = document.querySelector('.sidebar') as HTMLElement;
@@ -69,6 +72,10 @@ export function ViewTransitions() {
 
     const last = sidebar.getBoundingClientRect();
     const deltaY = first.top - last.top;
+    // The local time is pinned to the bottom of the (sticky, viewport-capped) profile, so
+    // animate between the profile's visible heights, not the page-tall sidebar's
+    const lastH = profileHeight(sidebar);
+    const deltaH = lastH - firstH;
 
     // Animate the line growing in the direction of sidebar movement
     const line = document.getElementById('sidebar-line');
@@ -87,10 +94,7 @@ export function ViewTransitions() {
       }
     }
 
-    if (Math.abs(deltaY) < 2) {
-      sidebar.style.opacity = '';
-      return;
-    }
+    if (Math.abs(deltaY) < 2 && Math.abs(deltaH) < 2) return;
 
     const width = sidebar.offsetWidth;
 
@@ -99,16 +103,16 @@ export function ViewTransitions() {
     placeholder.style.cssText = `width:${width}px; flex-shrink:0; margin-right:${sidebarMargin}px;`;
     sidebar.parentElement!.insertBefore(placeholder, sidebar);
 
-    // Setting cssText replaces the opacity:0 inline style, making the sidebar
-    // visible again — but now it's at the FIRST position (via translateY).
+    // Pin the sidebar at its FIRST position and visible height (top via translateY), so its
+    // top (photo) and bottom (local time) each start where they were on the old page.
     // This all happens before the browser paints, so there is no flicker.
-    sidebar.style.cssText = `position:fixed; top:${last.top}px; width:${width}px; z-index:10; transform:translateY(${deltaY}px);`;
+    sidebar.style.cssText = `position:fixed; top:${last.top}px; width:${width}px; height:${firstH}px; z-index:10; transform:translateY(${deltaY}px);`;
 
     requestAnimationFrame(() => {
       const anim = sidebar.animate(
         [
-          { transform: `translateY(${deltaY}px)` },
-          { transform: 'translateY(0)' },
+          { transform: `translateY(${deltaY}px)`, height: `${firstH}px` },
+          { transform: 'translateY(0)', height: `${lastH}px` },
         ],
         {
           duration: 650,
