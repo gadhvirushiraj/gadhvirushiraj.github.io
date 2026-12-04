@@ -3,3 +3,6 @@ node_modules
 out/
 .DS_Store
 .vscode/
+content/cv/*.pdf
+content/cv/*.log
+content/cv/*.synctex.gz
