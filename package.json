@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "fetch-papers": "python3 scripts/fetch_paper_assets.py"
+    "fetch-papers": "python3 scripts/fetch_paper_assets.py",
+    "build-cv": "python3 scripts/build_cv.py"
   },
   "dependencies": {
     "gray-matter": "^4.0.3",

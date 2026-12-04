@@ -23,7 +23,6 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Halant:wght@400;600&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css" />
-        <link rel="icon" href="/images/favicon.ico" />
         <link rel="preload" href="/arrow.svg" as="image" type="image/svg+xml" />
         <link rel="prefetch" href="/files/RushirajGadhviCV.pdf" as="document" />
         {/* anti-flash: apply saved theme before first paint */}

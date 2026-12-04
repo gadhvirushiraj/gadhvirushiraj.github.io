@@ -13,6 +13,7 @@ abstract: 3D printing involves repeated cycles of printing, inspecting results, 
   higher similarity ratings to real prints than the baseline, demonstrating accurate
   representations of final printed appearance.
 preview_image: /images/paper-previews/filatwin.webp
+paperurl: https://dl.acm.org/doi/pdf/10.1145/3830397.3841862
 title: "FilaTwin: A Rotating Digital Preview for Multi-Material 3D Printing"
 authors: "Rushiraj Gadhvi*, Maxine Perroni-Scharf*, Stefanie Mueller"
 image: "/images/projects/filatwin.webp"

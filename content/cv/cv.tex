@@ -1,0 +1,521 @@
+\documentclass[10pt]{article}
+
+% Packages:
+\usepackage[
+    ignoreheadfoot, % set margins without considering header and footer
+    top=1.45 cm, % separation between body and page edge from the top
+    bottom=1.2 cm, % separation between body and page edge from the bottom
+    left=1.55 cm, % separation between body and page edge from the left
+    right=1.55 cm, % separation between body and page edge from the right
+    footskip=0cm, % separation between body and footer
+]{geometry} % for adjusting page geometry
+\usepackage{titlesec} % for customizing section titles
+\usepackage{tabularx} % for making tables with fixed width columns
+\usepackage{array} % tabularx requires this;
+\usepackage[dvipsnames]{xcolor} % for coloring text
+\definecolor{primaryColor}{RGB}{0, 79, 144} % define primary color
+\usepackage{enumitem} % for customizing lists
+\usepackage{fontawesome5} % for using icons
+\usepackage{amsmath} % for math
+\usepackage[
+    pdftitle={Rushiraj Gadhvi's CV},
+    pdfauthor={Rushiraj Gadhvi},
+    pdfcreator={LaTeX with RenderCV},
+    colorlinks=true,
+    urlcolor=primaryColor
+]{hyperref} % for links, metadata and bookmarks
+\usepackage[pscoord]{eso-pic} % for floating text on the page
+\usepackage{calc} % for calculating lengths
+\usepackage{bookmark} % for bookmarks
+\usepackage{lastpage} % for getting the total number of pages
+\usepackage{changepage} % for one column entries (adjustwidth environment)
+\usepackage{paracol} % for two and three column entries
+\usepackage{ifthen} % for conditional statements
+\usepackage{needspace} % for avoiding page break right after the section title
+\usepackage{iftex} % check if engine is pdflatex, xetex or luatex
+\usepackage{tikz}
+% \usepackage{showframe}
+
+% Ensure that generated PDF is machine readable/ATS parsable:
+\ifPDFTeX
+    \input{glyphtounicode}
+    \pdfgentounicode=1
+    \usepackage[utf8]{inputenc}
+    \usepackage{lmodern}
+\fi
+
+% Some settings:
+\AtBeginEnvironment{adjustwidth}{\partopsep0pt} % remove space before adjustwidth environment
+\pagestyle{empty} % no header or footer
+\setcounter{secnumdepth}{0} % no section numbering
+\setlength{\parindent}{0pt} % no indentation
+\setlength{\topskip}{0pt} % no top skip
+\setlength{\columnsep}{0cm} % set column separation
+
+\titleformat{\section}{\needspace{4\baselineskip}\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+
+\titlespacing{\section}{
+    % left space:
+    -1pt
+}{
+    % top space:
+    0.2 cm
+}{
+    % bottom space:
+    0.2 cm
+} % section title spacing
+
+\renewcommand\labelitemi{$\circ$} % custom bullet points
+\newenvironment{highlights}{
+    \begin{itemize}[
+        topsep=0cm,
+        parsep=0.10cm,
+        partopsep=0pt,
+        itemsep=0cm,
+        leftmargin=0.4 cm + 10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{highlightsforbulletentries}{
+    \begin{itemize}[
+        topsep=0cm,
+        parsep=0.15cm,
+        partopsep=0cm,
+        itemsep=0cm,
+        leftmargin=10pt
+    ]
+}{
+    \end{itemize}
+}
+
+\newenvironment{onecolentry}{
+    \begin{adjustwidth}{
+        0.2 cm + 0.00001 cm
+    }{
+        0.2 cm + 0.00001 cm
+    }
+}{
+    \end{adjustwidth}
+} % new environment for one column entries
+
+\newenvironment{twocolentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.2 cm}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \raggedleft \secondColumn
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{expentry}[2][]{
+    \onecolentry
+    \def\secondColumn{#2}
+    \setcolumnwidth{\fill, 4.1 cm}
+    \setlength{\columnsep}{10pt}
+    \setlength{\columnseprule}{0.1pt}
+    \begin{paracol}{2}
+}{
+    \switchcolumn \vfill \raggedright \secondColumn \vfill
+    \end{paracol}
+    \endonecolentry
+} % new environment for two column entries
+
+\newenvironment{header}{
+    \setlength{\topsep}{0pt}\par\kern\topsep\centering\linespread{1.5}
+}{
+    \par\kern\topsep
+} % new environment for the header
+
+\newcommand{\placelastupdatedtext}{% \placetextbox{<horizontal pos>}{<vertical pos>}{<stuff>}
+  \AddToShipoutPictureFG*{% Add <stuff> to current page foreground
+    \put(
+        \LenToUnit{\paperwidth-2 cm-0.2 cm+0.05cm},
+        \LenToUnit{\paperheight-1.0 cm}
+    ){\vtop{{\null}\makebox[0pt][c]{
+        \small\color{gray}\textit{Last updated in Aug 2026}\hspace{\widthof{Last updated in Aug 2026}}
+    }}}%
+  }%
+}%
+
+% save the original href command in a new command:
+\let\hrefWithoutArrow\href
+
+% new command for external links:
+\renewcommand{\href}[2]{\hrefWithoutArrow{#1}{\ifthenelse{\equal{#2}{}}{ }{#2 }\raisebox{.15ex}{\footnotesize \faExternalLink*}}}
+
+\begin{document}
+    \newcommand{\AND}{\unskip
+        \cleaders\copy\ANDbox\hskip\wd\ANDbox
+        \ignorespaces
+    }
+    \newsavebox\ANDbox
+    \sbox\ANDbox{}
+
+    \placelastupdatedtext
+    \begin{header}
+        \textbf{\fontsize{26pt}{26pt}\selectfont Rushiraj Gadhvi}
+    
+        \vspace{0.3cm}
+    
+        \normalsize
+        \mbox{{\color{black}\footnotesize\faEnvelope}\hspace*{0.13cm}\hrefWithoutArrow{mailto:gadhvirushiraj@gmail.com}{gadhvirushiraj@gmail.com}}%
+        \kern 0.25cm%
+        \AND%
+        \kern 0.25cm%
+        \mbox{{\color{black}\footnotesize\faPhone*}\hspace*{0.13cm}+91 94997 66190}%
+        \kern 0.25cm%
+        \AND%
+        \kern 0.25cm%
+        \mbox{{\color{black}\footnotesize\faLink}\hspace*{0.13cm}\hrefWithoutArrow{https://gadhvirushiraj.github.io}{gadhvirushiraj.github.io}}%
+        \kern 0.25cm%
+        \AND%
+        \kern 0.25cm%
+        \mbox{{\color{black}\footnotesize\faLinkedinIn}\hspace*{0.13cm}\hrefWithoutArrow{https://linkedin.com/in/gadhvirushiraj}{LinkedIn}}%
+        \kern 0.25cm%
+        \AND%
+        \kern 0.25cm%
+        \mbox{{\color{black}\footnotesize\faGithub}\hspace*{0.13cm}\hrefWithoutArrow{https://github.com/gadhvirushiraj}{Github}}%
+        \kern 0.25cm%
+        \AND%
+        \kern 0.25cm%
+        \mbox{{\color{black}\footnotesize\faGraduationCap}\hspace*{0.13cm}\hrefWithoutArrow{https://scholar.google.com/citations?user=RB8fOIQAAAAJ&hl=en}{Google Scholar}}%
+    \end{header}
+
+
+    %=====================
+    \section{Technical Skills}
+
+    \vspace{0.10 cm}
+    \begin{onecolentry}
+      \textbf{Programming Languages:} Proficient with Python (PyTorch, gym, transformers, spaCy, nnsight), C++, Dart, SQL\\[0.10cm]
+      \textbf{Web/App Frameworks:} Flutter, Django, Next.js, Vue.js, Tailwind, FastAPI\\[0.10cm]
+      \textbf{Other:} Docker, Bash, Git, Linux, GCP, Scientific Writing, Electronics Prototyping (RPi, Arduino, PCB Design)
+    \end{onecolentry}
+    
+    %=====================
+    \section{Experience}
+
+    \vspace{0.20 cm}
+    % Research Fellow
+    \begin{expentry}{\textbf{\textit{Jul'26 – Present}}}
+        \textsc{\textit{\underline{Research Fellow}}}
+        \textbf{\textit{@Plaksha University} (in collab. with AIResQ)}
+            \begin{highlights}
+                \item Investigating RL-based approaches for efficient dam control and flood mitigation, with IIT Gandhinagar based startup AIResQ.
+            \end{highlights}
+    \end{expentry}
+
+    \vspace{0.20 cm}
+    % Algoverse Fellow
+    \begin{expentry}{\textbf{\textit{Jan'26 – May'26}}}
+        \textsc{\textit{\underline{Algoverse Fellow}}}
+        \textbf{\textit{@Algoverse}}
+            \begin{highlights}
+                \item Investigated the internal mechanisms in LLMs for instruction conflict resolution; this work was accepted at the ICML'26 MechInterp Workshop.
+                \item Extending this research under the mentorship of \href{https://in.linkedin.com/in/anusha-m}{Anusha Mujumdar} and \href{https://uk.linkedin.com/in/callum-mcdougall-1b6318170}{Callum McDougall} to investigate conflict resolution geometrically in activation space and develop more robust steering techniques.
+            \end{highlights}
+    \end{expentry}
+    
+    \vspace{0.20 cm}
+    % Collab MIT
+    \begin{expentry}{\textbf{\textit{Aug'25 – Mar'26}}}
+        \textsc{\textit{\underline{Research Collaborator}}}
+        \textbf{\textit{@HCI Engineering Group, MIT}}
+        
+        \begin{highlights}
+            \item Collaborated with \href{https://hcie.csail.mit.edu/stefanie-mueller.html}{Prof. Stefanie Mueller's} group on FilaTwin Project (3D preview system for multi-material 3D printing).
+        \end{highlights}
+    \end{expentry}
+    
+    \vspace{0.20 cm}
+    % Research Intern / Prof. Sandeep Manjanna
+    \begin{expentry}{\textbf{\textit{Jun – Aug'25}}}
+        \textsc{\textit{\underline{Research Intern}}}
+        \textbf{\textit{@MuRAL Lab, Plaksha University}}
+        
+        \begin{highlights}
+            \item Developed energy-efficient navigation system for autonomous surface vehicles as part of the Khalasi Project under ~\href{https://plaksha.edu.in/faculty-details/dr-sandeep-manjanna}{Prof. Sandeep Manjanna}.
+            \item Built simulation frameworks to evaluate energy-efficient trajectory planning in dynamic aquatic environments.
+        \end{highlights}
+    \end{expentry}
+
+    % \vspace{0.20 cm}
+    % % Housify
+    % \begin{expentry}{\textbf{\textit{Jan'25 – Jan'26}}}
+    %     \textsc{\textit{\underline{Founder}}}
+    %     \textbf{\textit{@Housify (Techsurf Solutions)}}
+        
+    %     \begin{highlights}
+    %         \item Designed and launched a fin-tech platform to streamline residential society \\ administration and increase transparency.
+    %     \end{highlights}
+    % \end{expentry}
+    
+    \vspace{0.20 cm}
+    % Research Intern / HTI Lab
+    \begin{expentry}{\textbf{\textit{Jan'24 – Feb'25}}}
+        \textsc{\textit{\underline{Research Intern}}}
+        \textbf{\textit{@HTI Lab, Plaksha University}}
+        
+        \begin{highlights}
+            \item Leading research on PosePilot (real-time posture correction system) and AdaptAI (multimodal productivity system) under ~\href{https://ssiddharth.in/about-me}{Prof. Siddharth}.
+            \item Published \textit{two papers} in \textit{top conferences including CHI, 2025}.
+        \end{highlights}
+    \end{expentry}
+    
+    \vspace{0.20 cm}
+    % Google Summer of Code 2024
+    \begin{expentry}{\textbf{\textit{Jun – Aug'24}}}
+        \textsc{\textit{\underline{Contributor}}}
+        \textbf{\textit{@Google Summer of Code (GSoC) 2024}}
+        
+        \begin{highlights}
+            % \item Contributed to \textit{QuTiP: Enhanced Quantum Circuit Diagrams} under NumFOCUS (\href{https://summerofcode.withgoogle.com/programs/2024/projects/93Y1TKO6}{project webpage}).
+            \item Improved the visualization tools for quantum circuits in the open-source QuTiP library (\href{https://summerofcode.withgoogle.com/programs/2024/projects/93Y1TKO6}{project webpage}), widely used in quantum information research. Mentor: Dr. Boxi Li, ~\href{https://nwlambert.wordpress.com/}{Dr. Neill Lambert}, ~\href{https://www.aber.ac.uk/en/maths/staff-profiles/listing/profile/agp1/}{Dr. Alex Pitchford}
+        \end{highlights}
+    \end{expentry}
+    
+    \vspace{0.20 cm}
+    % BlinkX by JM Financial, Mumbai
+    \begin{expentry}{\textbf{\textit{Jun – Jul'24}}}
+        \textsc{\textit{\underline{Data Science Intern}}}
+        \textbf{\textit{@BlinkX by JM Financial, Mumbai}}
+        
+        \begin{highlights}
+            \item Designed and developed an end-to-end internal tool for processing application feature-based opinions from customer reviews to support strategic decision-making using LLMs, RAG and NLP-based clustering techniques.
+            % \item Integrated LLMs and RAG techniques into existing bots, significantly improving their ability to handle complex queries and deliver more natural, human-like interactions.
+        \end{highlights}
+    \end{expentry}
+    
+    \vspace{0.20 cm}
+    % Physical Research Laboratory (PRL), Ahmedabad
+    \begin{expentry}{\textbf{\textit{Jun – Jul 2023}}}
+        \textsc{\textit{\underline{Research Intern}}}
+        \textbf{\textit{@Physical Research Laboratory (PRL), Ahmedabad}}
+        
+        \begin{highlights}
+            \item Fine-tuned models for spectral data composition analysis using statistical techniques and developed a Python based spectrum visualization platform that streamlined data exploration and reduced analysis time for large datasets. Mentored by ~\href{https://www.prl.res.in/~arvindr/}{Dr. Arvind Singh}.
+        \end{highlights}
+    \end{expentry}
+
+    %=====================
+    \section{Education}
+
+    \vspace{0.10 cm}
+    % Plaksha University
+    \begin{twocolentry}{
+        % \textit{Mohali, India \\
+        \textit{India \\
+        Aug, 2021 – Aug, 2025}}
+        \textbf{Plaksha University} \\
+        \textit{B.Tech in Computer Science \& Artificial Intelligence (CSAI)}
+    \end{twocolentry}
+
+    \vspace{0.1 cm}
+    % Edunova High School
+    \begin{twocolentry}{
+        % \textit{Ahmedabad, India \\
+        \textit{India \\
+        2019 – 2021}}
+        \textbf{Edunova High School} \\
+        \textit{11th/12th (A-Stream: Math, Physics, Chemistry, Computer)}  
+    \end{twocolentry}
+
+    %=====================
+    {
+        \titleformat{\section}{\bfseries\large}{}{0pt}{}[\vspace{1pt}\titlerule]
+        \section{Achievements}
+    }
+    
+    \vspace{0.10cm}
+    
+    % Use standard itemize so items can split across pages
+    % margins match your original design (0.2cm from onecolentry + 10pt indent)
+    \begin{itemize}[
+        topsep=0cm,
+        parsep=0.15cm,
+        partopsep=0cm,
+        itemsep=0cm,
+        leftmargin=0.2cm + 10pt, 
+        rightmargin=0.2cm
+    ]
+
+        \item \textbf{Algoverse's} \textbf{AI Safety Research Fellowship 2026} | One amongst 30+ selected globally
+        \item \textbf{GSoC (Google Summer of Code) 2024} @numFOCUS | amongst 1,220 selected globally, out of 43k+ applicants
+        \item \textbf{AWS AI \& ML Scholar Advance 2024} | One amongst 500 selected globally
+        \item \textbf{AWS AI \& ML Scholar 2023} | One amongst 2k selected globally, out of 70k+ applicants
+        \item \textbf{UN Millennium Fellowship 2022} | One amongst 3k selected globally, out of 31k+ applicants
+        \item \textbf{1st rank} amongst 190+ teams at \textbf{IIT Bombay E-Cell BnB Event 2022}
+        % \item \textbf{Student Startup and Innovation Policy (SSIP) 2020, Gujarat} amongst 200+ applicants
+    \end{itemize}
+
+    %=====================
+    \section{Publications}
+
+    \vspace{0.10cm}
+    % How Language Models Choose Sides: Internal Representations of Instruction Hierarchy
+    \begin{twocolentry}{
+        \textbf{MechInterp ICML,} \\
+        \textbf{Sci-FM CoML, 2026} \\
+        \href{https://openreview.net/forum?id=OG1jOy6WXU}{OR1} \href{https://openreview.net/forum?id=Yzb7x0k5Qo)}{OR2}}
+        How Language Models Choose Sides: Internal Representations of Instruction Hierarchy
+        Enrique Balp-Straffon, Chih-Hao Hsu, \textbf{Rushiraj Gadhvi} \\ Sunishchal Dev, Callum Stuart McDougall, Anusha Mujumdar
+    \end{twocolentry}
+
+    \vspace{0.20cm}
+    % FilaTwin: A Rotating Digital Preview for Multi-Material 3D Printing
+    \begin{twocolentry}{
+        \textbf{Accepted, UIST Poster}}
+        FilaTwin: A Rotating Digital Preview for Multi-Material 3D Printing \\
+        \textbf{Rushiraj Gadhvi}, Maxine Perroni-Scharf, Stefanie Mueller
+    \end{twocolentry}
+
+    \vspace{0.20cm}
+    % khalasi: Energy-Efficient Navigation for ASVs in Turbulent Vortical Fields
+    \begin{twocolentry}{
+        \textbf{Under Review} \\
+        \href{https://arxiv.org/abs/2512.06912}{arXiv}} 
+        Khalasi: Energy-Efficient Navigation for ASVs in Turbulent Vortical Fields \\
+        \textbf{Rushiraj Gadhvi}, Sandeep Manjanna
+    \end{twocolentry}
+
+    \vspace{0.20cm} 
+    % PosePilot: Edge-AI Solution for Posture Correction in Physical Exercises
+    \begin{twocolentry}{
+        \textbf{IbPRIA, 2025} \\ \href{https://link.springer.com/chapter/10.1007/978-3-031-99568-2_17}{DOI}\;    \href{https://arxiv.org/abs/2505.19186}{arXiv}} 
+        PosePilot: Edge-AI Solution for Posture Correction in Physical Exercises \\
+        \textbf{Rushiraj Gadhvi}, Priyansh Desai, Siddharth
+    \end{twocolentry}
+    
+    \vspace{0.30cm}
+    % AdaptAI: A Personalized Solution to Sense Your Stress, Fix Your Mess, and Boost Productivity
+    \begin{twocolentry}{
+        \textbf{CHI, 2025} \\ \href{https://doi.org/10.1145/3706599.3720284}{DOI}\;
+        \href{https://arxiv.org/abs/2503.09150}{arXiv}} 
+        AdaptAI: A Personalized Solution to Sense Your Stress, Fix Your Mess,\\ and Boost Productivity \\
+        \textbf{Rushiraj Gadhvi}, Soham Petkar, Priyansh Desai, Siddharth
+    \end{twocolentry}
+
+    \vspace{0.20cm}
+    % QuTiP 5: The Quantum Toolbox in Python
+    \begin{twocolentry}{
+        \textbf{Physics Report, 2026} \\         \href{https://www.sciencedirect.com/science/article/pii/S0370157325002704}{DOI}\;
+        \href{https://arxiv.org/abs/2412.04705}{arXiv}} 
+        QuTiP 5: The Quantum Toolbox in Python \\
+        Neill Lambert, Eric Giguère, Paul Menczel, .. \textbf{Rushiraj Gadhvi} .., Franco Nori \emph{et al.} \\
+    \end{twocolentry}
+    
+    %======================
+    \section{Projects}
+    
+    \vspace{0.12cm}
+    % How Language Models Choose Sides
+    \begin{twocolentry}{\textit{Present [Working]}}
+      \textbf{\href{https://openreview.net/forum?id=OG1jOy6WXU}{How Language Models Choose Sides}(w/ Algoverse)}
+    \end{twocolentry}
+    \begin{onecolentry}
+      \textit{Internal Representations of Instruction Hierarchy  (ICML'26 MechInterp Workshop)}
+      \vspace{0.05cm}
+      \begin{highlights}
+        \item Studied how instruction-tuned LLMs arbitrate \textbf{system-vs-user instruction conflicts}; critical for preventing \textbf{prompt injection attacks} and ensuring models follow \textbf{developer-intended behaviour}.
+        \item Introduced a \textbf{41-scenario conflict benchmark}; found conflict outcomes to be \textbf{linearly decodable} from residual-stream activations at \textbf{0.97 balanced accuracy}.
+        \item Causal intervention via \textbf{difference-of-means directions} steered system compliance from \textbf{13.2\% → 53.0\%} on Llama-3.1-8B.
+      \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.15cm}
+    % FilaTwin
+    \begin{twocolentry}{\textit{Aug 2025 – Mar 2026}}
+      \textbf{FilaTwin (w/ MIT HCI Engineering Group)}
+    \end{twocolentry}
+    \begin{onecolentry}
+      \textit{A Rotating Digital Preview for Multi-Material 3D Printing (under review)}
+      \vspace{0.05cm}
+      \begin{highlights}
+        \item Current slicing tools only visualize toolpaths and cannot simulate how filaments actually appear when printed; FilaTwin extracts \textbf{material properties} from \textbf{reference photos of prior prints} and synthesizes them into \textbf{procedural shaders} for \textbf{live, rotatable 3D preview}.
+        \item Designed a \textbf{VLM-driven pipeline with iterative refinement} and \textbf{natural-language feedback} support, enabling appearance-aware previewing across single- and multi-filament prints, including gradient, color-shifting, and transparent filaments.
+        \item Evaluated against VisiPrint in a \textbf{12-participant user study}; achieved \textbf{$\sim$2$\times$ faster task completion}, significantly higher closeness-to-real-print ratings and was \textbf{preferred by all participants}.
+      \end{highlights}
+    \end{onecolentry}
+    
+    \vspace{0.15cm}
+    % Khalasi
+    \begin{twocolentry}{\textit{Nov 2024 – Sep 2025}}
+      \textbf{\href{https://gadhvirushiraj.github.io/khalasi.html}{Khalasi}}
+    \end{twocolentry}
+    \begin{onecolentry}
+      \textit{Energy-Efficient Navigation for Surface Vehicles in Vortical Flow Fields  (under review)}
+      \vspace{0.05cm}
+      \begin{highlights}
+        \item Developed a \textbf{continuous control RL framework} able to optimize energy consumption in dynamic vortical environments by introducing "flow-surfing" behavior. Achieving \textbf{30-50\% reduction in energy consumption}.
+        \item Architected a hybrid \textbf{Soft Actor-Critic (SAC)} pipeline dealing with partial observability; integrated \textbf{Gaussian Process Regression (GPR)} for local flow reconstruction.
+        \item Demonstrated \textbf{robust zero-shot generalization by training on variety of custom  environments} and deploying on \textbf{real-world ocean current data and complex synthetic gyre formations} without fine-tuning.
+      \end{highlights}
+    \end{onecolentry}
+
+    \vspace{0.15cm}
+    % AdaptAI
+    \begin{twocolentry}{\textit{Nov 2024 – Feb 2025}}
+      \textbf{\href{https://github.com/gadhvirushiraj/AdaptAI}{AdaptAI}}
+    \end{twocolentry}
+    \begin{onecolentry}
+      \textit{A Personalized Solution to Sense Your Stress, Fix Your Mess, and Boost Productivity (CHI'25)}
+      \vspace{0.05cm}
+      \begin{highlights}
+        \item AdaptAI is a multimodal AI system that integrates real‐time data from egocentric vision, audio, and physiological signals to enhance productivity and well‐being by tailoring interventions to individual needs.
+        \item Developed a \textbf{tone-adaptive LLM conversational agent that conditions its linguistic style on real-time physiological stress signals}, enabling supportive, context-sensitive dialogue grounded in HRV-based user state modeling.
+        \item Conducted a \textbf{15‐participant pilot study}, demonstrating \textbf{significant gains in task throughput} and \textbf{user satisfaction}.
+      \end{highlights}
+    \end{onecolentry}
+    
+    \vspace{0.15cm}
+    % % PosePilot
+    % \begin{twocolentry}{\textit{Aug 2023 – Feb 2024}}
+    %   \textbf{\href{https://github.com/gadhvirushiraj/PosePilot}{PosePilot} (IbPRIA'25)}
+    % \end{twocolentry}
+    % \begin{onecolentry}
+    %   \textit{An Edge‐AI Solution for Posture Correction in Physical Exercises}
+    %   \vspace{0.05cm}
+    %   \begin{highlights}
+    %     \item Designed a \textbf{sequence-modeling pipeline} using a lightweight \textbf{BiLSTM + Attention architecture} to interpret human-joint movement sequences, enabling fast and accurate error detection during physical exercises.
+    %     \item Developed a \textbf{feedback-generation module that transforms model outputs into concise, actionable visual rendering}. Addressed the need for a real‐time, personalized posture correction system with applications in sports, rehabilitation, and fitness training.
+    %     % \item Implemented a lightweight BiLSTM+Attention architecture for high‐speed joint error detection, along with an innovative UI that delivers real‐time corrective feedback.
+    %     \item Achieved \textbf{97.5\% pose recognition accuracy} and high confidence in posture correction, \textbf{surpassing SOTA} for recognition. \textbf{Released a new, high‐quality yoga video dataset}.
+    %   \end{highlights}
+    % \end{onecolentry}
+    
+    %=====================
+    \section{Certifications}
+
+    \vspace{0.10cm}
+    \begin{onecolentry}
+        \begin{highlightsforbulletentries}
+            \item \textbf{Bluedot's Technical AI Safety} (\href{https://bluedot.org/certification?id=reckIk7OcWZw0OdXh}{Certificate})
+            \item \textbf{Introduction to Cooperative AI by CAIF }(\href{https://drive.google.com/file/d/1z9RqrQg1c_BsNQbPyNpEzKCTcEdqVwUl/view}
+            {Certificate})
+            \item \textbf{Bluedot's AGI Strategy} (\href{https://bluedot.org/certification?id=recoTTXq6doknoHdi}{Certificate})
+            \item \textbf{Introduction to fundamentals of AI Safety (ENAIS)}
+            (\href{https://credsverse.com/credentials/7fdf9c49-38da-4d17-ad03-5995c0f33fe7}{Certificate})
+            \item \textbf{Udacity's Nanodegree in AWS Machine Learning Fundamentals} (\href{https://www.udacity.com/certificate/e/c42db754-f6c0-11ee-9255-cb524c86e19e}{Certificate})
+            \item \textbf{Udacity's Nanodegree in AI Programming with Python} (\href{https://www.udacity.com/certificate/e/e6a12502-0ae7-11ee-8efa-cb76567930c1}{Certificate})
+        \end{highlightsforbulletentries}
+    \end{onecolentry}
+
+
+    %=====================
+    % \section{Responsibilities \& Volunteering}
+
+    % \vspace{0.10cm}
+    % \begin{onecolentry}
+    %     \begin{highlightsforbulletentries}
+    %         \item Organized \textbf{“Hack Plaksha”} hackathons (200+ participants) as a \textbf{core organizer} in 2022 and 2023
+    %         \item \textbf{Global Admission Committee} at the \textbf{United Nations Millennium Campus Network} in 2023
+    %         \item Volunteered at the \textbf{Annual Astro-Night} event in Ahmedabad for three consecutive years (2017–2019)
+    %         \item Contributed as a volunteer at the \textbf{Vikram Sarabhai Community Science Centre} during 2016 and 2017
+    %     \end{highlightsforbulletentries}
+    % \end{onecolentry}
+
+\end{document}
