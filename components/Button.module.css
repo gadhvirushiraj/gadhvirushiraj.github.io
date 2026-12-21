@@ -25,9 +25,9 @@
 }
 
 /* Card variant: same colours as default; only the arrow direction/animation differs.
-   Closed: points → (the panel opens on the right). */
+   Closed: points ← (the panel opens on the left). */
 .buttonCard .iconSvg {
-  transform: rotate(45deg);
+  transform: rotate(-135deg);
 }
 
 .button:hover .iconWrapper {
@@ -66,21 +66,21 @@
    rotating always moves it the way it points, whatever the rotation. Hover: the
    arrow exits forward and the copy enters from behind, same as the default button. */
 
-/* Card variant (rotated to point →): copy waits behind (left) */
+/* Card variant (rotated to point ←): copy waits behind (right) */
 .buttonCard .iconSvgCopy {
-  transform: rotate(45deg) translate(-150%, 150%);
+  transform: rotate(-135deg) translate(-150%, 150%);
 }
 
-/* Card variant hover: exit straight right */
+/* Card variant hover: exit straight left */
 .buttonCard:hover .iconSvg:first-child {
   transition: transform 0.3s ease-in-out;
-  transform: rotate(45deg) translate(150%, -150%);
+  transform: rotate(-135deg) translate(150%, -150%);
 }
 
-/* Card variant hover: copy follows right into the centre */
+/* Card variant hover: copy follows left into the centre */
 .buttonCard:hover .iconSvgCopy {
   transition: transform 0.3s ease-in-out 0.1s;
-  transform: rotate(45deg);
+  transform: rotate(-135deg);
 }
 
 /* Active (panel open): arrow points ← (panel slides back); transition animates the click rotation */

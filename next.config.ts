@@ -10,6 +10,9 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   // hide the dev-only "N" indicator (it overlaps the bottom-left theme toggle)
   devIndicators: false,
+  // let the dev server's JS/HMR load when the site is opened via the LAN address
+  // (otherwise hydration never runs: CV stays on its skeleton, clock shows dashes)
+  allowedDevOrigins: ['192.168.1.148'],
 };
 
 export default nextConfig;
