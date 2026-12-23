@@ -3,11 +3,11 @@
 # Listed top to bottom exactly as shown: put the newest first.
 # Wrap a value in quotes if it contains a colon or starts with a special character.
 achievements:
-  - title: "Startup Funding via SSIP Gujarat"
-    note: Secured ₹1.75 lakh funding for my startup
-
   - title: "Algoverse's AI Safety Research Fellowship 2026"
     note: One of 30+ selected globally
+
+  - title: "Startup Funding via SSIP Gujarat"
+    note: Secured ₹1.75 lakh funding for my startup
 
   - title: Google Summer of Code 2024
     note: One of 1,220 selected globally from 43k+ applicants

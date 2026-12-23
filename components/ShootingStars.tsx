@@ -122,10 +122,22 @@ export function ShootingStars() {
       animId = requestAnimationFrame(draw);
     }
 
+    // When the tab is hidden the animation frame stops, but the spawn timer and any
+    // live stars stay as they were. On return, clear them and restart the timer so
+    // nothing that "should have" happened while away fires at once.
+    function onVisibility() {
+      if (document.hidden) return;
+      stars.length = 0;
+      lastSpawn = performance.now();
+      nextInterval = 2000 + Math.random() * 2000;
+    }
+    document.addEventListener('visibilitychange', onVisibility);
+
     animId = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(animId);
       ro.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, []);
 
