@@ -73,7 +73,8 @@ components/*.module.css  ← Component-scoped styles (CSS Modules)
 - `components/` — all reusable components
 - `public/images/` — all images
 - `public/files/` — CV PDF
-- `public/project-page/` — static project HTML pages (e.g. khalasi.html)
+- `public/project-page/` — static project HTML pages (e.g. sample.html)
+- `public/fluid/` — FLUID project page, served at `/fluid/`; self-contained (own fonts, styles, `data.js`, media)
 - `public/project-static/` — CSS/JS for static project pages
 
 ## What NOT to do

@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 
+const isDev = process.env.NODE_ENV === 'development';
+
 const nextConfig: NextConfig = {
-  output: 'export',
+  // GitHub Pages serves public/fluid/index.html at /fluid/ by itself; `next dev` does not,
+  // so rewrite it there (rewrites are not allowed together with output: 'export')
+  ...(isDev
+    ? { rewrites: async () => ({ beforeFiles: [{ source: '/fluid', destination: '/fluid/index.html' }], afterFiles: [], fallback: [] }) }
+    : { output: 'export' as const }),
   images: {
     unoptimized: true,
   },
